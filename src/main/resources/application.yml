@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: api-governance-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/api_governance
+    username: root
+    password: test@123
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+
+server:
+  port: 8080
+
+
+api-validator:
+  rules:
+    get-by-id: ["200", "404"]
+    get-all: ["200"]
+    post: ["201", "400"]
+    put: ["200", "404"]
+    delete: ["204", "404"]
